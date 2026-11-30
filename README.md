@@ -49,15 +49,14 @@ Every resource is one block: `# @kora` metadata lines directly followed by exact
 `optional` and `dev` blocks are fully commented out. Removing the leading `# ` from each task line enables them (the `# @kora` lines stay comments):
 
 ```yaml
-# @kora id: ox-lib
+# @kora id: kora-peds
 # @kora kind: optional
-# @kora group: compat
-# @kora dependsOn: [kora-lib]
-# @kora description: Headless ox_lib compatibility surface backed by kora_lib.
+# @kora group: peds
+# @kora description: Kora android fox add-on peds.
 # - action: download_github
-#   src: https://github.com/KoraFiveM/ox_lib
+#   src: https://github.com/KoraFiveM/kora_peds
 #   ref: main
-#   dest: ./resources/[compat]/ox_lib
+#   dest: ./resources/[kora]/kora_peds
 ```
 
 | Key | Required | Meaning |
@@ -70,6 +69,12 @@ Every resource is one block: `# @kora` metadata lines directly followed by exact
 | `description` | yes | One line, shown in the installer and docs. |
 | `requires` | no | Free-text hint (e.g. `third-party, may need its own setup`). The value `private` means the repository is not public: it is only valid on `optional`/`dev` blocks, and `check_resources.py` skips it. A txAdmin deploy fails if you enable such a block without access. |
 | `section` | no | Section title shown above this block (put it on the first block of the section). |
+| `title` | no | Display name. Default: the id with each word capitalised (`kora-lib` is `Kora Lib`). |
+| `docsPath` | no | Folder of the resource repository that holds its Markdown docs. A resource without it has no docs page. |
+| `entryPage` | no | Docs landing page, relative to `docsPath`. Needs `docsPath`. Default `index`. |
+| `release` | no, repeatable | One published release, newest first: `<version> <tag or -> <40-hex commit> [docsPath=<path>] [entryPage=<page>]`. The first line is the latest release. The installer pins production servers to the commit and the docs site builds that version's docs from it. A published release's commit is never changed. The task `ref` stays `main`; it is what development servers track. |
+
+This file is the only list of Kora resources, their release pins and their docs sources. There is no separate catalog file.
 
 Rules enforced by `scripts/validate_recipe.py` (every check also runs against the file with **all** optional/dev blocks uncommented):
 

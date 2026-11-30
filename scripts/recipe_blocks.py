@@ -7,7 +7,10 @@ Shared by validate_recipe.py and check_resources.py. A block is a run of
 import re
 import yaml
 
-KEYS = {'id', 'kind', 'group', 'dependsOn', 'conflictsWith', 'requires', 'description', 'section'}
+KEYS = {'id', 'kind', 'group', 'dependsOn', 'conflictsWith', 'requires', 'description', 'section',
+        'title', 'docsPath', 'entryPage', 'release'}
+REPEATABLE = {'release'}
+RELEASE_RE = re.compile(r'(\S+) (-|\S+) ([0-9a-f]{40})((?: (?:docsPath|entryPage)=\S+)*)')
 REQUIRED = ('id', 'kind', 'group', 'description')
 KINDS = ('core', 'default', 'optional', 'dev')
 GROUPS = ('framework', 'gameplay', 'standalone', 'maps', 'compat', 'bridges', 'peds', 'tools')
@@ -41,6 +44,8 @@ def parse_blocks(text):
             key, value = m.groups()
             if key not in KEYS:
                 errors.append(f'line {number}: unknown @kora key {key!r}')
+            elif key in REPEATABLE:
+                cur['meta'].setdefault(key, []).append(value)
             elif key in cur['meta']:
                 errors.append(f'line {number}: duplicate @kora key {key!r}')
             else:
@@ -68,6 +73,18 @@ def parse_blocks(text):
                     b['meta'][key] = []
                 else:
                     b['meta'][key] = [x.strip() for x in m.group(1).split(',') if x.strip()]
+        rid = b['meta'].get('id', '?')
+        versions = set()
+        for rel in b['meta'].get('release', []):
+            m = RELEASE_RE.fullmatch(rel)
+            if not m:
+                errors.append(f'{rid}: release must be "<version> <tag or -> <40-hex commit> [docsPath=..] [entryPage=..]", got {rel!r}')
+            elif m.group(1) in versions:
+                errors.append(f'{rid}: duplicate release {m.group(1)}')
+            else:
+                versions.add(m.group(1))
+        if 'entryPage' in b['meta'] and 'docsPath' not in b['meta']:
+            errors.append(f'{rid}: entryPage needs docsPath')
         try:
             tasks = yaml.safe_load('\n'.join(b['body']))
         except yaml.YAMLError as exc:
