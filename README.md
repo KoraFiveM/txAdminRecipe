@@ -97,7 +97,7 @@ One layout, shared with the installer: `[cfx-default]`, `[default-maps]`, `[comp
 - OneSync on
 - Game build 3751
 - 48 slots by txAdmin's default, configurable during deployment
-- Kora and QBCore compatibility ACE permissions
+- Kora ACE permissions, plus compatibility ACE permissions for legacy QBCore-style scripts running through the compat layer
 - txAdmin imports `kora.sql` to create the selected database only, with no tables; `kora_sql` handles tables on startup.
 
 ## Important alpha limitations
@@ -116,7 +116,7 @@ resources/
   [cfx-default]/
   [default-maps]/
   [compat]/
-    oxmysql/ mysql-async/ qb-core/ PolyZone/
+    oxmysql/ mysql-async/ qb-core/ PolyZone/   (Kora compatibility shims for scripts that expect these)
   [kora]/
     kora_theme/ kora_lib/ kora_sql/ kora_core/ kora_inventory/ ...
   [bridges]/        (only when optional bridge blocks are enabled)
@@ -151,3 +151,7 @@ Configure the public server name, project name and description, locale, tags, ba
 - **Check resource repositories:** Queries the GitHub API for every repository and branch referenced in `recipe.yaml`, including commented-out blocks, and requires them to be public (blocks marked `@kora requires: private` are skipped). Runs when resource-related files change and can also be run manually.
 
 Both workflows are read-only and do not deploy servers, publish releases, or require custom secrets. These checks do not replace an actual txAdmin installation test.
+
+## Licence
+
+See [LICENSE](LICENSE).
