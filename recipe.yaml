@@ -37,17 +37,6 @@ tasks:
 - action: query_database
   file: ./kora.sql
 
-# ---- resources: download order = dependency order ----------------------------
-# @kora section: Framework
-# @kora id: cfx-default
-# @kora kind: core
-# @kora group: framework
-# @kora description: Default Cfx.re resources (chat, mapmanager and friends).
-- action: download_github
-  src: https://github.com/KoraFiveM/-cfx-default-
-  ref: main
-  dest: ./resources/[cfx-default]
-
 # @kora id: default-maps
 # @kora kind: default
 # @kora group: maps
