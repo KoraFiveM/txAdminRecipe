@@ -5,11 +5,13 @@ on:
     paths:
       - recipe.yaml
       - scripts/check_resources.py
+      - scripts/recipe_blocks.py
       - .github/workflows/check-resources.yml
   pull_request:
     paths:
       - recipe.yaml
       - scripts/check_resources.py
+      - scripts/recipe_blocks.py
       - .github/workflows/check-resources.yml
   workflow_dispatch:
 permissions:
