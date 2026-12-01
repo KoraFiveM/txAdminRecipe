@@ -154,6 +154,10 @@ def main():
     for var in ('{{serverEndpoints}}', '{{maxClients}}', '{{svLicense}}', '{{dbConnectionString}}'):
         check(var in cfg, f'Missing txAdmin server.cfg placeholder: {var}')
     check('exec permissions.cfg' in cfg, 'server.cfg must load permissions.cfg')
+    # FXServer splits a cfg line at ';' even inside a '#' comment, so the rest runs as a command.
+    for cfg_name in ('server.cfg', 'permissions.cfg'):
+        for number, line in enumerate((ROOT / cfg_name).read_text(encoding='utf-8').splitlines(), 1):
+            check(not (line.lstrip().startswith('#') and ';' in line), f'{cfg_name}:{number}: comment contains ";" (FXServer runs the rest as a command)')
     check('https://docs.koraframe.work/' in cfg, 'Missing official Kora docs URL')
     check('kora_fivemanage_token' in cfg, 'Missing optional FiveManage token example')
     check('KORA_DATABASE_NAME' in sql, 'Missing database name marker in SQL')
