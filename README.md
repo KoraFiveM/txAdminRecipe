@@ -70,9 +70,9 @@ Every resource is one block: `# @kora` metadata lines directly followed by exact
 | `requires` | no | Free-text hint (e.g. `third-party, may need its own setup`). The value `private` means the repository is not public: it is only valid on `optional`/`dev` blocks, and `check_resources.py` skips it. A txAdmin deploy fails if you enable such a block without access. |
 | `section` | no | Section title shown above this block (put it on the first block of the section). |
 | `title` | no | Display name. Default: the id with each word capitalised (`kora-lib` is `Kora Lib`). |
-| `docsPath` | no | Folder of the resource repository that holds its Markdown docs. A resource without it has no docs page. |
+| `docsPath` | no | Folder of the resource repository that holds its Markdown docs. A resource without it has no docs page. It is the default for the block's `release:` lines that carry no `docsPath=`. Resources that moved their docs to `.workspace/docs` set it to `.workspace/docs`. |
 | `entryPage` | no | Docs landing page, relative to `docsPath`. Needs `docsPath`. Default `index`. |
-| `release` | no, repeatable | One published release, newest first: `<version> <tag or -> <40-hex commit> [docsPath=<path>] [entryPage=<page>]`. The first line is the latest release. The installer pins production servers to the commit and the docs site builds that version's docs from it. A published release's commit is never changed. The task `ref` stays `main`; it is what development servers track. |
+| `release` | no, repeatable | One published release, newest first: `<version> <tag or -> <40-hex commit> [docsPath=<path>] [entryPage=<page>]`. The first line is the latest release. The installer pins production servers to the commit and the docs site builds that version's docs from it. A published release's commit is never changed. A `release:` line's `docsPath=` overrides the block `docsPath` for that version, so releases published before the docs moved keep `docsPath=docs` while the block points at `.workspace/docs` for the next release. Always give a release line `docsPath=` when the block value later changes. The task `ref` stays `main`; it is what development servers track. |
 
 This file is the only list of Kora resources, their release pins and their docs sources. There is no separate catalog file.
 
