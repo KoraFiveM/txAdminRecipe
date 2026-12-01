@@ -149,28 +149,6 @@ tasks:
   ref: main
   dest: ./resources/[compat]/mysql-async
 
-# @kora id: qb-core
-# @kora kind: default
-# @kora group: compat
-# @kora dependsOn: [kora-core]
-# @kora description: Wrapper resolving @qb-core/... includes to Kora's QBCore compatibility layer.
-# @kora release: 1.0.0 v1.0.0 4caa2496c87d609b845dd217ec31ea9bb15028ea
-- action: download_github
-  src: https://github.com/KoraFiveM/qb-core
-  ref: main
-  dest: ./resources/[compat]/qb-core
-
-# @kora id: compat-polyzone
-# @kora kind: default
-# @kora group: compat
-# @kora description: PolyZone zone library used by legacy scripts.
-# @kora title: PolyZone (compat)
-# @kora release: 2.6.2 v2.6.2 10fad9501189ab5e3b44b26ba7d05d0f64f9c440
-- action: download_github
-  src: https://github.com/KoraFiveM/PolyZone
-  ref: main
-  dest: ./resources/[compat]/PolyZone
-
 # @kora section: Gameplay
 # @kora id: kora-drugs
 # @kora kind: default

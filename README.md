@@ -121,7 +121,7 @@ resources/
   [cfx-default]/
   [default-maps]/
   [compat]/
-    oxmysql/ mysql-async/ qb-core/ PolyZone/   (Kora compatibility shims for scripts that expect these)
+    oxmysql/ mysql-async/   (Kora compatibility shims for scripts that expect these)
   [kora]/
     kora_theme/ kora_lib/ kora_sql/ kora_core/ kora_inventory/ ...
   [bridges]/        (only when optional bridge blocks are enabled)
