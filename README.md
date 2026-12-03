@@ -120,8 +120,8 @@ permissions.cfg
 resources/
   [cfx-default]/
   [default-maps]/
-  [compat]/
-    oxmysql/ mysql-async/   (Kora compatibility shims for scripts that expect these)
+  [compat]/         (only when a compatibility resource is installed; oxmysql and mysql-async
+                     need none: kora_lib rewrites their includes to kora_sql)
   [kora]/
     kora_theme/ kora_lib/ kora_sql/ kora_core/ kora_inventory/ ...
   [bridges]/        (only when optional bridge blocks are enabled)
