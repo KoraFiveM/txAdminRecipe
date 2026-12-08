@@ -115,6 +115,8 @@ def main():
     check(any(t.get('action') == 'connect_database' for t in tasks), 'Missing connect_database')
     check(any(t.get('action') == 'query_database' and t.get('file') == './kora.sql' for t in tasks), 'Missing database creation task')
     check(any(t.get('action') == 'replace_string' and t.get('file') == './kora.sql' and t.get('search') == 'KORA_DATABASE_NAME' and t.get('replace') == '{{dbName}}' for t in tasks), 'Missing SQL database placeholder replacement')
+    sql_idx = next((i for i, t in enumerate(tasks) if t.get('action') == 'query_database' and t.get('file') == './kora.sql'), len(tasks))
+    check(any(t.get('action') == 'replace_string' and t.get('mode') == 'all_vars' and './kora.sql' in (t.get('file') if isinstance(t.get('file'), list) else [t.get('file')]) for t in tasks[:sql_idx]), 'Missing kora.sql all_vars substitution before query_database (hosts that do not expand {{dbName}} in template mode need it)')
     check(any(t.get('action') == 'replace_string' and t.get('mode') == 'all_vars' and './server.cfg' in (t.get('file') if isinstance(t.get('file'), list) else [t.get('file')]) for t in tasks), 'Missing server.cfg variable substitution')
     check(not any(t.get('action') == 'waste_time' for t in tasks), 'waste_time tasks are not allowed')
 
