@@ -119,6 +119,7 @@ def main():
     check(any(t.get('action') == 'replace_string' and t.get('mode') == 'all_vars' and './kora.sql' in (t.get('file') if isinstance(t.get('file'), list) else [t.get('file')]) for t in tasks[:sql_idx]), 'Missing kora.sql all_vars substitution before query_database (hosts that do not expand {{dbName}} in template mode need it)')
     check(any(t.get('action') == 'replace_string' and t.get('mode') == 'all_vars' and './server.cfg' in (t.get('file') if isinstance(t.get('file'), list) else [t.get('file')]) for t in tasks), 'Missing server.cfg variable substitution')
     check(not any(t.get('action') == 'waste_time' for t in tasks), 'waste_time tasks are not allowed')
+    check(not any(isinstance(t.get('file'), list) for t in tasks), 'Task `file` must be a single string, not a list (Apollo Panel reads a list as one literal path); split it into one task per file')
 
     blocks, parse_errors = parse_blocks(text)
     errors.extend(parse_errors)
